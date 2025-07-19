@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://github.com/pybind/pybind11/releases/tag/v3.0.0
+HostUrl=https://codeload.github.com/pybind/pybind11/zip/refs/tags/v3.0.0
