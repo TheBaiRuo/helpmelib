@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.3 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.10)
 
 ################  Options: Overview and Not Otherwise Mentioned  ###############
 #
@@ -138,6 +138,10 @@ if(MPI_CXX_FOUND)
     message(STATUS "${Cyan}Found MPI: ${MPI_INCLUDE_PATH}${ColourReset}")
     set(HAVE_MPI TRUE)
     add_definitions("-DHAVE_MPI=1")
+    include_directories(${MPI_INCLUDE_PATH})
+    if(MPI_Fortran_INCLUDE_PATH)
+        include_directories(${MPI_Fortran_INCLUDE_PATH})
+    endif()
 else()
     if(ENABLE_MPI)
         message(STATUS "${Red}MPI not found${ColourReset}")
@@ -162,8 +166,8 @@ endif()
 option(ENABLE_Python "Enables the building of Python bindings" ON)
 if(ENABLE_Python)
 # Find Python
-    set(Python_ADDITIONAL_VERSIONS 3.9 3.8 3.7 3.6)
-    find_package(PythonLibsNew 3.6 REQUIRED)
+    set(Python_ADDITIONAL_VERSIONS 3.13 3.12 3.11 3.10 3.9 3.8 3.7 3.6)
+    find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
     message(STATUS "${Cyan}Found Python ${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}${ColourReset}: ${PYTHON_EXECUTABLE} (found version ${PYTHON_VERSION_STRING})")
     set(Python_ENABLED ON) # For now, we just always assume this is on
     add_subdirectory(external/pybind11)

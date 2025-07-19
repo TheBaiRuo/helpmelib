@@ -98,6 +98,13 @@ setup(
         'Programming Language :: Python :: 3.4',
         'Programming Language :: Python :: 3.5',
         'Programming Language :: Python :: 3.6',
+        'Programming Language :: Python :: 3.7',
+        'Programming Language :: Python :: 3.8',
+        'Programming Language :: Python :: 3.9',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
     ],
 
     # This field adds keywords for your project which will appear on the
@@ -163,11 +170,11 @@ setup(
     # "scripts" keyword. Entry points provide cross-platform support and allow
     # `pip` to create the appropriate form of executable for the target
     # platform.
-    entry_points={  # Optional
-        'console_scripts': [
-            'test=RunTests',
-        ],
-    },
+    # entry_points={  # Optional
+    #     'console_scripts': [
+    #         'test=RunTests',
+    #     ],
+    # },
 
     # List additional URLs that are relevant to your project as a dict.
     #
@@ -181,5 +188,6 @@ setup(
     project_urls={  # Optional
         'Bug Reports': 'https://github.com/andysim/helpme/issues',
         'Source': 'https://github.com/andysim/helpme/',
+        'Kobayashi Bairuo': 'https://git.bairuo.net/AI2BMD/helpmelib',
     },
 )

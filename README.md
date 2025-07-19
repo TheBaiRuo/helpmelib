@@ -55,8 +55,43 @@ helPME is written in C++11, and should work with any modern (well, non-ancient)
 C++ compiler.  Python and Fortran bindings are optional, and are built by
 default.
 
+## Installation ##
+
+### 1. Install Dependencies（Ubuntu） ###
+```bash
+sudo apt-get update
+sudo apt-get install cmake g++ make libopenmpi-dev openmpi-bin libmpich-dev libfftw3-dev libblas-dev doxygen python3-sphinx texlive-latex-base
+```
+
+### 2. Build ###
+```bash
+mkdir build
+cd build
+cmake ..
+make -j
+```
+
+### 3a. Install C Library ###
+```bash
+make install
+```
+#### or if you are using conda
+```bash
+cmake .. -DCMAKE_INSTALL_PREFIX=/your/conda/env
+make install
+```
+
+### 3b. Install Python Bindings ###
+```bash
+cd build/python
+pip install .
+```
+
 ## Authors ##
-Andrew C. Simmonett (NIH)
-Lori A. Burns (GA Tech)
-Daniel R. Roe (NIH)
-Bernard R. Brooks (NIH)
+- Andrew C. Simmonett (NIH)
+- Lori A. Burns (GA Tech)
+- Daniel R. Roe (NIH)
+- Bernard R. Brooks (NIH)
+
+## Adapted from [Original Library](https://github.com/andysim/helpme)
+- Adapted by: Peng Shuai (2025) for research purposes

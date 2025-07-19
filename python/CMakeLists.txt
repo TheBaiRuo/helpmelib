@@ -1,7 +1,8 @@
 add_custom_target(update_version ALL
-                  COMMAND ${PYTHON_EXECUTABLE} versioner.py --metaout ${CMAKE_CURRENT_BINARY_DIR}/metadata.py
-                  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                  COMMENT "Generating version info")
+    COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/versioner.py --metaout ${CMAKE_CURRENT_BINARY_DIR}/metadata.py
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Generating version info"
+)
 
 add_custom_target(PythonTest
     COMMAND ${PYTHON_EXECUTABLE} setup.py test

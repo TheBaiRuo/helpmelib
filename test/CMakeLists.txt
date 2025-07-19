@@ -29,14 +29,27 @@ if(HAVE_MPI)
     link_libraries(${MPI_CXX_LIBRARIES})
 endif()
 
-# Ensure headers are inlined every time a build is triggered
-add_custom_command(
-    OUTPUT StandaloneHeader
-    COMMAND ${PYTHON_EXECUTABLE} inline_headers.py
-    DEPENDS ${HELPME_INPUT_SOURCES}
-    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/tools"
-    COMMENT "Generating single header..."
-)
+
+# Add python tests
+if(Python_ENABLED)
+    find_package(Python3 COMPONENTS Interpreter REQUIRED)
+    set(PYTHON_EXECUTABLE ${Python3_EXECUTABLE})
+    
+    add_test(NAME RunPythonWrapper
+        COMMAND ${PYTHON_EXECUTABLE} setup.py test
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/../python
+    )
+
+    # Ensure headers are inlined every time a build is triggered
+    add_custom_command(
+        OUTPUT StandaloneHeader
+        COMMAND ${PYTHON_EXECUTABLE} inline_headers.py
+        DEPENDS ${HELPME_INPUT_SOURCES}
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/tools"
+        COMMENT "Generating single header..."
+    )
+
+endif()
 
 add_custom_target(SingleHeader
                   DEPENDS StandaloneHeader
@@ -204,13 +217,6 @@ if(Fortran_ENABLED)
     endif()
 endif()
 
-# Add python tests
-if(Python_ENABLED)
-    add_test(NAME RunPythonWrapper
-        COMMAND ${PYTHON_EXECUTABLE} setup.py test
-        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/../python
-    )
-endif()
 
 # Make sure examples are installed
 set(EXAMPLEFILES fullexample.c fullexample.cpp fullexample.F90 fullexample.py)
